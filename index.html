@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Security policy: the browser refuses any code, image or connection not listed here. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; worker-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISR 2027 stand map</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ISR 2027 stand map<small>Choose a pin to meet the character portrayed there</small></h1>
+  <nav id="days" aria-label="Choose a day"></nav>
+</header>
+<main>
+  <div id="mapbox">
+    <div id="map" role="region" aria-label="Map of stands"></div>
+    <div id="tools">
+      <label><input type="checkbox" id="route" checked> Route</label>
+      <button id="reset" type="button">Show whole day</button>
+    </div>
+  </div>
+  <aside id="panel"><div id="pane">Loading stands…</div></aside>
+</main>
+<noscript>This map needs JavaScript to run.</noscript>
+<script src="config.js"></script>
+<script src="vendor/maplibre-gl-csp.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
