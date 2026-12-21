@@ -5,25 +5,47 @@
 <!-- Security policy: the browser refuses any code, image or connection not listed here. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; worker-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ISR 2027 stand map</title>
+<title>ISR 2027 Stand Map</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>ISR 2027 stand map<small>Choose a pin to meet the character portrayed there</small></h1>
+  <h1>ISR 2027 Stand Map<small>Choose a pin to meet the character portrayed there</small></h1>
   <nav id="days" aria-label="Choose a day"></nav>
+  <div id="find">
+    <button id="findbtn" type="button" aria-label="Search characters and places" aria-expanded="false" aria-controls="findbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+    <div id="findbox" hidden>
+      <input id="q" type="search" placeholder="Search a character or place" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="hits" aria-expanded="true">
+      <ul id="hits" role="listbox" aria-label="Results"></ul>
+    </div>
+  </div>
 </header>
 <main>
   <div id="mapbox">
     <div id="map" role="region" aria-label="Map of stands"></div>
     <div id="tools">
       <label><input type="checkbox" id="route" checked> Route</label>
+      <label><input type="checkbox" id="front"> Front line</label>
+      <button id="filterbtn" type="button" aria-expanded="false" aria-controls="filterbox"><span>Filter</span></button>
       <button id="reset" type="button">Show whole day</button>
     </div>
+    <div id="filterbox" hidden role="group" aria-label="Filter stands"></div>
+    <div id="frontbox" hidden>
+      <p class="fhead"><b>Allied front line</b> <i>approximate</i><button id="fsrcbtn" type="button" aria-expanded="false" aria-controls="fsource" aria-label="Source of this front line">i</button></p>
+      <div><button id="fprev" type="button" aria-label="Earlier front line"></button><span><b id="frontdate"></b><small id="fronttitle"></small></span><button id="fnext" type="button" aria-label="Later front line"></button></div>
+      <p class="key"><i class="band"></i>Allied side</p>
+      <p class="src" id="fsource" hidden></p>
+    </div>
   </div>
-  <aside id="panel"><div id="pane">Loading stands…</div></aside>
+  <aside id="panel">
+    <div id="pane">Loading stands…</div>
+    <nav id="bar" aria-label="Move between stands">
+      <button id="prev" type="button" disabled><i></i><span><small></small><b></b></span></button>
+      <button id="next" type="button" disabled><span><small></small><b></b></span><i></i></button>
+    </nav>
+  </aside>
 </main>
 <noscript>This map needs JavaScript to run.</noscript>
 <script src="config.js"></script>
